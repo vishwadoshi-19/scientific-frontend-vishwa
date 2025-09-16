@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+  import SiteLayout from "../components/layout/site-layout";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Plaza Industrial Corporation - Scientific & Industrial Equipment",
+  description: "Leading provider of scientific and industrial equipment solutions. High-quality products and exceptional service for all your laboratory and manufacturing needs.",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <SiteLayout>
+          {children}
+        </SiteLayout>
+      </body>
+    </html>
+  );
+}
